@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "description": "Monorepo for the PixelOps image processing platform",
+  "scripts": {
+    "build": "npm run build --workspace @pixelops/api",
+    "start": "npm run start --workspace @pixelops/api"
+  },
   "workspaces": [
     "apps/*",
     "packages/*"
