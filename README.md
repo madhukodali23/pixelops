@@ -9,7 +9,7 @@ PixelOps is a SaaS platform for asynchronous image processing. Its planned workf
 | `apps/web` | Web interface for submitting image jobs and checking their status | Next.js, TypeScript |
 | `apps/api` | HTTP API for image jobs, status, and billing | Express.js, TypeScript, Razorpay |
 | `apps/worker` | Background image processing and object storage | BullMQ, Redis, Sharp, AWS S3, TypeScript |
-| `packages/database` | PostgreSQL connection and pooling | PostgreSQL, Sequelize, TypeScript |
+| `packages/database` | PostgreSQL connection, models, and migrations | PostgreSQL, Sequelize, TypeScript |
 | `packages/shared` | Shared types and contracts used by the applications | TypeScript |
 
 ## Local development
@@ -47,5 +47,17 @@ npm run typecheck --workspace @pixelops/api
 ```
 
 The API builds the database workspace before its dev, build, and typecheck scripts. For watch mode, use `npm run dev --workspace @pixelops/api`.
+
+## Database migrations
+
+Set `MIGRATION_DATABASE_URL` in the root `.env.local` to a dedicated development or test PostgreSQL database. Use a direct Neon connection string for migrations. Migration commands use this URL independently of the API's `DATABASE_URL`.
+
+```sh
+npm run migrate:status --workspace @pixelops/database
+npm run migrate --workspace @pixelops/database
+npm run migrate:rollback --workspace @pixelops/database
+```
+
+The rollback command reverts the most recently applied migration. Rolling back a table creation drops that table and its data.
 
 See [AGENTS.md](AGENTS.md) for the development sequence and contribution guidelines.
